@@ -1,32 +1,663 @@
-<h1>日常を釣る</h1>
-<img src="./images/PXL_20261109_115719854 (1).jpg" width="40%">
-<img src="./images/PXL_20261109_115703126 (1).jpg" width="40%">
-<h3>作った作品はこちら↑</h3>
-<h3>スケッチ↓</h3>
-<img src="./images/PXL_20261111_052459606.jpg" width="40%">
-<a href="files/iketoouti.dxf" >dxfファイルはこちら</a><br>
-<h3>作品の説明</h3>
-この作品のテーマは<span style="color: red;">「池で釣りをする人」</span>です。<br>
-池や台座などの部分はレーザーカッターを使って木材を加工し、池で釣りをしている人は3Dプリンターを使って制作しました。<br>
-さらに、自分が普段身につけているアクセサリーを作品の一部として使用しました。<br>
-この作品で表現したかったのは、家に帰ってきたときにアクセサリーを外し、それを置くという日常の何気ない行動です。<br>
-アクセサリーを置いていない状態では、釣り竿のような棒を持って座っている人がいるだけに見えます。<br>
-しかし、家に帰ってアクセサリーを外し、棒の部分に引っ掛けることで、釣りをしている人が魚を釣ったように見え、作品が完成します。<br>
-私は、作品をただ見るだけではなく、自分自身の行動によって完成するところに面白さがあると考えました。<br>
-普段何気なく行っている<span style="color: red;">「帰宅してアクセサリーを外す」</span>という行動を作品に取り入れることで、作品と自分の生活がつながります。<br>
-そして、アクセサリーを置いた瞬間に、ただの置物だったものが「魚を釣った人」に変化することで、少し驚いたり、面白いと感じたりすることができると考えました。<br>
-また、実際に自分が普段使っているアクセサリーを使っているため、作品の中に自分の日常生活の一部が含まれています。<br>
-レーザーカッターと3Dプリンターで作った物だけで完結させず、自分が毎日使う物を組み合わせることで、普段の生活と作品をつなげました。
-<h3>制作プロセスの中で調べたこと</h3>
-<img src="./images/Screenshot 2026-11-11 150737.png" width="40%"><br>
-今回私は釣りをしている人を3Dプリンターで作成しました。<br>
-人のサイズが小さくプリントするときに倒れてしまうかもしれないと言われました。<br>
-そこで<span style="color: red;">Raft</span>という機能を教えてもらいました。<br>
-Raftとは印刷物の下に板状の土台をつけることです。<br>
-<h4>やり方</h4>
-<ol>
-   <li> Print Settingを開く</li>
-    <li>Build Plate Adhesionを開く</li>
-   <li> Build Plate Adhesion TypeをRaftに変える</li>
-   <li> Sliceを押してPreviewで確認する</li>
-</ol>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日常を釣る | DIGITAL FABRICATION</title>
+
+<style>
+:root {
+  --blue: #397e9b;
+  --dark: #26343b;
+  --gray: #64737a;
+  --light: #f3f8fa;
+  --line: #dce8ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.95;
+}
+
+header {
+  max-width: 1000px;
+  margin: auto;
+  padding: 95px 25px 65px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(43px, 8vw, 76px);
+  letter-spacing: 4px;
+  line-height: 1.35;
+  margin: 18px 0;
+}
+
+.catchcopy {
+  font-size: clamp(20px, 4vw, 29px);
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.lead {
+  max-width: 700px;
+  color: var(--gray);
+}
+
+main {
+  width: min(100% - 40px, 1000px);
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: block;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 35px);
+  line-height: 1.55;
+  margin: 14px 0 30px;
+}
+
+h3 {
+  font-size: 20px;
+  margin: 25px 0 15px;
+}
+
+p {
+  color: var(--gray);
+  margin: 15px 0;
+}
+
+strong {
+  color: var(--blue);
+}
+
+.story {
+  max-width: 770px;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 35px 0;
+  align-items: start;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  color: var(--gray);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.gallery-caption {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.quote {
+  border-left: 4px solid var(--blue);
+  padding: 15px 0 15px 28px;
+  margin: 38px 0;
+  font-size: clamp(22px, 4vw, 33px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.concept-block {
+  background: var(--light);
+  padding: 32px 36px;
+  margin: 35px 0;
+}
+
+.concept-block p {
+  margin: 10px 0;
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+  align-items: start;
+}
+
+.scene-number {
+  color: var(--blue);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.scene h3 {
+  margin: 0 0 8px;
+}
+
+.scene p {
+  margin: 0;
+}
+
+.sketch {
+  max-width: 700px;
+  margin: 35px auto;
+}
+
+.file-link {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 1px solid var(--blue);
+  padding: 8px 0;
+  margin-top: 18px;
+}
+
+.file-link:hover {
+  color: #245c75;
+}
+
+.material-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 25px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.material-row h3 {
+  color: var(--blue);
+  margin: 0;
+}
+
+.material-row p {
+  margin: 0;
+}
+
+.learning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 38px;
+  align-items: start;
+  margin: 35px 0;
+}
+
+.learning-layout p:first-child {
+  margin-top: 0;
+}
+
+.method {
+  max-width: 800px;
+  background: var(--light);
+  padding: 30px 35px;
+  margin-top: 35px;
+  border-left: 3px solid var(--blue);
+}
+
+.method h3 {
+  margin-top: 0;
+}
+
+.method ol {
+  margin-bottom: 0;
+  padding-left: 25px;
+}
+
+.method li {
+  padding: 7px 0;
+}
+
+code {
+  color: var(--blue);
+  background: #e7f0f4;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.closing {
+  text-align: center;
+  padding: 95px 20px 110px;
+}
+
+.closing h2 {
+  color: var(--blue);
+  font-size: clamp(28px, 5vw, 45px);
+}
+
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 65px 20px 45px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .gallery,
+  .learning-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .scene {
+    grid-template-columns: 55px 1fr;
+    gap: 15px;
+  }
+
+  .material-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .concept-block,
+  .method {
+    padding: 23px;
+  }
+
+  .closing {
+    padding: 70px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== タイトル ===== -->
+<header>
+  <div class="eyebrow">
+    DIGITAL FABRICATION PROJECT
+  </div>
+
+  <h1>日常を釣る</h1>
+
+  <div class="catchcopy">
+    置くことで、完成する作品。
+  </div>
+
+  <p class="lead">
+    家に帰り、アクセサリーを外す。<br>
+    毎日繰り返す何気ない動作が、<br>
+    釣り人の小さな物語を完成させる。
+  </p>
+</header>
+
+<main>
+
+<!-- ===== 完成作品 ===== -->
+<section>
+  <span class="section-label">
+    THE WORK / 完成作品
+  </span>
+
+  <h2>日常の中に、小さな釣り風景を。</h2>
+
+  <p>
+    池のそばに座り、釣り竿を持つ一人の人物。
+    一見すると、静かな釣りの風景を表現した置物です。
+  </p>
+
+  <p>
+    しかし、この作品には
+    <strong>日常の行動によって完成する</strong>
+    という仕組みがあります。
+  </p>
+
+  <div class="gallery">
+    <figure>
+      <img
+        src="./images/PXL_20261109_115719854 (1).jpg"
+        alt="日常を釣る 完成作品の写真1"
+        class="photo"
+      >
+    </figure>
+
+    <figure>
+      <img
+        src="./images/PXL_20261109_115703126 (1).jpg"
+        alt="日常を釣る 完成作品の写真2"
+        class="photo"
+      >
+    </figure>
+  </div>
+
+  <p class="gallery-caption">
+    作品「日常を釣る」
+  </p>
+</section>
+
+<!-- ===== コンセプト ===== -->
+<section>
+  <span class="section-label">
+    CONCEPT / 作品の発想
+  </span>
+
+  <h2>作品を完成させるのは、作り手だけではない。</h2>
+
+  <div class="story">
+    <p>
+      この作品のテーマは
+      <strong>「池で釣りをする人」</strong>です。
+    </p>
+
+    <p>
+      私が表現したかったのは、
+      帰宅してアクセサリーを外し、
+      いつもの場所へ置くという日常の行動です。
+    </p>
+
+    <p>
+      アクセサリーを掛けていない状態では、
+      釣り竿のような棒を持って座る人物がいるだけです。
+    </p>
+
+    <p>
+      しかし、釣り竿にアクセサリーを掛けると、
+      まるで釣り人が魚を釣り上げたような
+      風景へと変化します。
+    </p>
+
+    <div class="quote">
+      飾るだけでは、完成しない。<br>
+      使うことで、作品になる。
+    </div>
+
+    <p>
+      作品をただ見るのではなく、
+      自分自身の行動によって完成させる。
+      そこに、この作品ならではの面白さがあると考えました。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 日常とのつながり ===== -->
+<section>
+  <span class="section-label">
+    EXPERIENCE / 日常とのつながり
+  </span>
+
+  <h2>アクセサリーが、魚になる瞬間。</h2>
+
+  <div class="story">
+    <p>
+      普段何気なく行っている
+      <strong>「帰宅してアクセサリーを外す」</strong>
+      という行動。
+    </p>
+
+    <p>
+      その行動を作品に取り入れることで、
+      日常生活とものづくりを結びつけました。
+    </p>
+  </div>
+
+  <div class="scene">
+    <div class="scene-number">01</div>
+
+    <div>
+      <h3>帰宅して、アクセサリーを外す。</h3>
+      <p>
+        いつもどおり家に帰り、
+        身につけているアクセサリーを外します。
+      </p>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-number">02</div>
+
+    <div>
+      <h3>釣り竿に、そっと掛ける。</h3>
+      <p>
+        外したアクセサリーを、
+        釣り人が持っている棒の部分に引っ掛けます。
+      </p>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-number">03</div>
+
+    <div>
+      <h3>釣りの風景が、完成する。</h3>
+      <p>
+        アクセサリーが釣り上げられた魚のように見え、
+        一つの風景が完成します。
+      </p>
+    </div>
+  </div>
+
+  <div class="concept-block">
+    <p>
+      <strong>この作品で大切にしたこと</strong>
+    </p>
+
+    <p>
+      制作したものだけで作品を完成させるのではなく、
+      自分が毎日使うものを取り入れることで、
+      生活の中で作品が変化する仕組みを考えました。
+    </p>
+  </div>
+
+  <p>
+    アクセサリーを掛ける瞬間に生まれる
+    小さな驚きや面白さも、この作品の特徴です。
+  </p>
+</section>
+
+<!-- ===== スケッチ ===== -->
+<section>
+  <span class="section-label">
+    SKETCH / 構想
+  </span>
+
+  <h2>アイデアを、風景として描く。</h2>
+
+  <p>
+    釣り人と池の配置や、
+    アクセサリーを掛ける位置を考えながら、
+    制作する作品の形を検討しました。
+  </p>
+
+  <figure class="sketch">
+    <img
+      src="./images/PXL_20261111_052459606.jpg"
+      alt="日常を釣る 制作スケッチ"
+      class="photo"
+    >
+    <figcaption>制作時のスケッチ</figcaption>
+  </figure>
+
+  <a href="files/iketoouti.dxf" class="file-link" download>
+    設計ファイル（DXF）はこちら
+  </a>
+</section>
+
+<!-- ===== 制作方法 ===== -->
+<section>
+  <span class="section-label">
+    FABRICATION / 制作方法
+  </span>
+
+  <h2>異なる技術を組み合わせて、一つの風景へ。</h2>
+
+  <p>
+    今回の作品では、
+    レーザーカッターと3Dプリンターの
+    2種類の機械を使用しました。
+  </p>
+
+  <div class="material-row">
+    <h3>レーザーカッター</h3>
+    <p>
+      池や台座などの部分は、
+      レーザーカッターを使用して木材を加工しました。
+    </p>
+  </div>
+
+  <div class="material-row">
+    <h3>3Dプリンター</h3>
+    <p>
+      池のそばで釣りをしている人物は、
+      3Dプリンターで立体的に制作しました。
+    </p>
+  </div>
+
+  <div class="material-row">
+    <h3>アクセサリー</h3>
+    <p>
+      自分が普段身につけているアクセサリーを
+      釣り竿に掛けることで、作品の一部として使用します。
+    </p>
+  </div>
+
+  <p>
+    デジタルファブリケーションで作ったパーツと、
+    日常生活で使用するものを組み合わせることで、
+    自分の生活とつながる作品を目指しました。
+  </p>
+</section>
+
+<!-- ===== 制作で学んだこと ===== -->
+<section>
+  <span class="section-label">
+    LEARNING / 制作で学んだこと
+  </span>
+
+  <h2>小さな造形を支える「Raft」。</h2>
+
+  <div class="learning-layout">
+
+    <figure>
+      <img
+        src="./images/Screenshot 2026-11-11 150737.png"
+        alt="3DプリンターのRaft設定画面"
+        class="photo"
+      >
+      <figcaption>Raftの設定画面</figcaption>
+    </figure>
+
+    <div>
+      <p>
+        今回制作した釣り人のモデルは小さく、
+        プリント中に倒れてしまう可能性があると
+        教えてもらいました。
+      </p>
+
+      <p>
+        そこで学んだのが
+        <strong>Raft（ラフト）</strong>
+        という機能です。
+      </p>
+
+      <p>
+        Raftとは、造形物の下に
+        板状の土台を作る機能です。
+      </p>
+
+      <p>
+        造形物がプリント台から剥がれにくくなるため、
+        小さなモデルや接地面積が少ないモデルを
+        安定して印刷する際に役立ちます。
+      </p>
+    </div>
+
+  </div>
+
+  <div class="method">
+    <h3>Raftの設定方法</h3>
+
+    <ol>
+      <li><code>Print Setting</code> を開く。</li>
+      <li><code>Build Plate Adhesion</code> を開く。</li>
+      <li>
+        <code>Build Plate Adhesion Type</code> を
+        <code>Raft</code> に変更する。
+      </li>
+      <li>
+        <code>Slice</code> を押し、
+        <code>Preview</code> で確認する。
+      </li>
+    </ol>
+  </div>
+
+  <p>
+    今回の制作を通して、
+    形を設計するだけでなく、
+    実際に出力するための工夫も重要だと学びました。
+  </p>
+</section>
+
+<!-- ===== まとめ ===== -->
+<div class="closing">
+  <div class="eyebrow">
+    DESIGN MEETS EVERYDAY LIFE
+  </div>
+
+  <h2>日常の中に、作品を。</h2>
+
+  <p>
+    作品が生活に入り込むのではなく、<br>
+    生活そのものが作品の一部になる。
+  </p>
+
+  <p>
+    「日常を釣る」は、いつもの行動を<br>
+    小さな楽しさに変える作品です。
+  </p>
+</div>
+
+</main>
+
+<footer>
+  日常を釣る | DIGITAL FABRICATION PROJECT
+</footer>
+
+</body>
+</html>
+

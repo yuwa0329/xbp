@@ -1,65 +1,566 @@
-<h1>一週目</h1>
-<div style="display: flex; align-items: flex-start; gap: 20px;">
-  <img src="./images/20261017_162515997.jpg" width="20%">
-  <div>
-    <h2>包丁専門店タワーナイブズ東京</h2>
-    <p>10月17日に東京ソラマチで自分で撮影</p>
-    <p>タワーナイブズの文字が包丁の持ち手のデザインになっており、文字で商品の形を表している。</p>    
-    <p>文字とイラストの融合により外国人観光客にも直感的に専門店だと伝えることができる。</p>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>街で見つけたデザイン | デザイン演習</title>
+
+<style>
+/* ===== 基本設定 ===== */
+:root {
+  --accent: #a66a42;
+  --dark: #282725;
+  --gray: #68645f;
+  --light: #faf7f3;
+  --line: #e9e2db;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.9;
+}
+
+header {
+  max-width: 1050px;
+  margin: auto;
+  padding: 95px 25px 70px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 70px);
+  letter-spacing: 3px;
+  line-height: 1.35;
+  margin: 22px 0;
+}
+
+.catchcopy {
+  font-size: clamp(20px, 4vw, 29px);
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.lead {
+  max-width: 730px;
+  color: var(--gray);
+}
+
+main {
+  width: min(100% - 40px, 1050px);
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.5;
+  margin: 15px 0 28px;
+}
+
+h3 {
+  font-size: clamp(21px, 3vw, 27px);
+  line-height: 1.5;
+  margin: 12px 0 18px;
+}
+
+p {
+  color: var(--gray);
+  margin: 14px 0;
+}
+
+strong {
+  color: var(--accent);
+}
+
+/* ===== 観察したデザイン ===== */
+.design-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 45px;
+  align-items: center;
+  padding: 45px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.design-entry:last-child {
+  border-bottom: none;
+}
+
+.design-entry figure {
+  margin: 0;
+}
+
+.design-entry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--light);
+}
+
+.design-number {
+  font-family: Georgia, serif;
+  color: var(--accent);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.location {
+  display: inline-block;
+  color: var(--gray);
+  font-size: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.observation-point {
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  margin: 25px 0 0;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+/* ===== 振り返り ===== */
+.reflection {
+  max-width: 800px;
+}
+
+.quote {
+  border-left: 4px solid var(--accent);
+  padding: 15px 0 15px 25px;
+  margin: 40px 0;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.closing {
+  padding: 95px 20px 110px;
+  text-align: center;
+}
+
+.closing h2 {
+  color: var(--accent);
+  font-size: clamp(28px, 5vw, 44px);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ===== スマートフォン対応 ===== */
+@media (max-width: 750px) {
+  header {
+    padding: 65px 20px 45px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .design-entry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 35px 0;
+  }
+
+  .closing {
+    padding: 70px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== タイトル ===== -->
+<header>
+  <div class="eyebrow">
+    DESIGN EXERCISE / FIELD OBSERVATION
   </div>
-</div>
 
-<div style="display: flex; align-items: flex-start; gap: 20px;">
-  <img src="./images/PXL_20261017_085242006.MP.jpg" width="20%">
-  <div>
-    <h2>梅と星</h2>
-    <p>10月17日に浅草で自分で撮影</p>
-    <p>「梅」と「星」の文字をシンプルなイラストで描いている。</p>
-    <p>看板としての視認性を保ちながら、文字をあえて絵に置き換える遊び心がある。</p>
+  <h1>街で見つけたデザイン</h1>
+
+  <div class="catchcopy">
+    何気ない看板に、デザインの理由がある。
   </div>
-</div>
 
-<div style="display: flex; align-items: flex-start; gap: 20px;">
-  <img src="./images/PXL_20261017_075337773 (1).jpg" width="20%">
-  <div>
-    <h2>BAGEL FACTORY</h2>
-    <p>10月17日に浅草で自分で撮影</p>
-    <p>手書き風の文字と巨大なゴリラで構成されている。</p>    
-    <p>遠くからでも一目で印象に残り、思わず「なぜゴリラなのか」と見た人に興味を持たせるデザインである。</p>
+  <p class="lead">
+    街を歩いていると、さまざまなロゴや看板が目に入ります。
+    その一つひとつには、形や色、文字の使い方など、
+    人の印象に残るための工夫があります。
+  </p>
+
+  <p class="lead">
+    今回は東京ソラマチ、浅草、MARK ISで見つけた
+    6つのデザインについて、
+    自分が感じた特徴や疑問をまとめました。
+  </p>
+</header>
+
+<main>
+
+<!-- ===== 1週目 ===== -->
+<section>
+  <span class="section-label">
+    WEEK 01 / 第1週
+  </span>
+
+  <h2>文字とイラストが生み出す印象。</h2>
+
+  <p>
+    10月17日に東京ソラマチと浅草で撮影した
+    3つのデザインを紹介します。
+  </p>
+
+  <!-- タワーナイブズ -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/20261017_162515997.jpg"
+        alt="タワーナイブズ東京の看板"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 01</span>
+
+      <h3>包丁専門店 タワーナイブズ東京</h3>
+
+      <div class="location">
+        10月17日 / 東京ソラマチ / 自分で撮影
+      </div>
+
+      <p>
+        タワーナイブズの文字が、
+        包丁の持ち手を思わせるデザインになっています。
+      </p>
+
+      <p>
+        店名を表す文字と商品の形を組み合わせることで、
+        包丁専門店であることを視覚的に伝えています。
+      </p>
+
+      <p class="observation-point">
+        文字そのものを商品の形に近づけることで、
+        言葉が分からなくても店の特徴を
+        直感的に伝えられるところが面白い。
+      </p>
+    </div>
+  </article>
+
+  <!-- 梅と星 -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/PXL_20261017_085242006.MP.jpg"
+        alt="梅と星の看板"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 02</span>
+
+      <h3>梅と星</h3>
+
+      <div class="location">
+        10月17日 / 浅草 / 自分で撮影
+      </div>
+
+      <p>
+        店名に使われている「梅」と「星」を、
+        シンプルなイラストで表現したデザインです。
+      </p>
+
+      <p>
+        文字をそのまま並べるのではなく、
+        意味を絵に置き換えることで、
+        親しみやすい印象を与えています。
+      </p>
+
+      <p class="observation-point">
+        少ない要素でも店名のイメージを伝えられる、
+        シンプルさと遊び心の組み合わせが印象的。
+      </p>
+    </div>
+  </article>
+
+  <!-- BAGEL FACTORY -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/PXL_20261017_075337773 (1).jpg"
+        alt="BAGEL FACTORYの看板"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 03</span>
+
+      <h3>BAGEL FACTORY</h3>
+
+      <div class="location">
+        10月17日 / 浅草 / 自分で撮影
+      </div>
+
+      <p>
+        手書き風の文字と、
+        大きなゴリラのイラストを
+        組み合わせたデザインです。
+      </p>
+
+      <p>
+        ベーグル専門店という情報に対して、
+        ゴリラという意外なモチーフが使われています。
+      </p>
+
+      <p class="observation-point">
+        「なぜゴリラなのか」という疑問が生まれることで、
+        見る人の興味を引き、
+        印象に残るデザインになっている。
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== 2週目 ===== -->
+<section>
+  <span class="section-label">
+    WEEK 02 / 第2週
+  </span>
+
+  <h2>シンプルな形と色で伝える。</h2>
+
+  <p>
+    10月26日にMARK ISで撮影した
+    3つのデザインを紹介します。
+  </p>
+
+  <!-- BLUE BOTTLE COFFEE -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/PXL_20261026_043611633 (1).jpg"
+        alt="BLUE BOTTLE COFFEEのロゴ"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 04</span>
+
+      <h3>BLUE BOTTLE COFFEE</h3>
+
+      <div class="location">
+        10月26日 / MARK IS / 自分で撮影
+      </div>
+
+      <p>
+        青いボトルのシルエットを
+        シンプルに表現したロゴです。
+      </p>
+
+      <p>
+        文字を使わず、
+        形と色だけでブランドの特徴を表しています。
+      </p>
+
+      <p class="observation-point">
+        一目ではカフェだと分からないからこそ、
+        「どんな店なのだろう」と
+        興味を持たせるデザインだと感じた。
+      </p>
+    </div>
+  </article>
+
+  <!-- キシル -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/20261026_135104718.jpg"
+        alt="キシルのロゴ"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 05</span>
+
+      <h3>キシル</h3>
+
+      <div class="location">
+        10月26日 / MARK IS / 自分で撮影
+      </div>
+
+      <p>
+        木材を使用した家具を扱うお店です。
+      </p>
+
+      <p>
+        ロゴには木を思わせるマークと、
+        「xy」という短い文字が使われています。
+      </p>
+
+      <p>
+        装飾を抑えたシンプルな構成が特徴です。
+      </p>
+
+      <p class="observation-point">
+        ロゴだけでは店名さえ分かりにくいところが面白い。
+        すべてを説明しないことで、
+        かえって興味を引くデザインになっている。
+      </p>
+    </div>
+  </article>
+
+  <!-- Yogibo -->
+  <article class="design-entry">
+    <figure>
+      <img
+        src="./images/20261026_134852186.jpg"
+        alt="Yogiboのロゴ"
+      >
+    </figure>
+
+    <div>
+      <span class="design-number">DESIGN 06</span>
+
+      <h3>Yogibo</h3>
+
+      <div class="location">
+        10月26日 / MARK IS / 自分で撮影
+      </div>
+
+      <p>
+        丸みのある文字を使い、
+        柔らかくゆったりとした雰囲気を
+        表現したロゴです。
+      </p>
+
+      <p>
+        撮影したロゴでは「g」だけが水色で、
+        ほかの文字は白になっています。
+      </p>
+
+      <p class="observation-point">
+        丸い文字の形と落ち着いた配色が組み合わさることで、
+        リラックスできそうな印象を感じた。
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== 観察から考えたこと ===== -->
+<section>
+  <span class="section-label">
+    REFLECTION / 観察からの発見
+  </span>
+
+  <h2>伝わるデザインに、正解は一つではない。</h2>
+
+  <div class="reflection">
+    <p>
+      今回の観察を通して、
+      ロゴや看板にはさまざまな伝え方があることに気づきました。
+    </p>
+
+    <p>
+      タワーナイブズや梅と星のように、
+      文字や絵を組み合わせて
+      お店の特徴を分かりやすく表すものがあります。
+    </p>
+
+    <p>
+      一方、BAGEL FACTORYやキシルのように、
+      一目では意味が分からない要素を使うことで、
+      見る人の興味を引くデザインもあります。
+    </p>
+
+    <div class="quote">
+      すぐに伝えることも、<br>
+      興味を持たせることも、デザインの役割。
+    </div>
+
+    <p>
+      また、Yogiboのように、
+      文字の形や色だけでも
+      商品のイメージを伝えられることが分かりました。
+    </p>
+
+    <p>
+      今回は、
+      <strong>分かりやすさだけが良いデザインの条件ではない</strong>
+      と感じました。
+    </p>
+
+    <p>
+      人の目を引き、印象に残り、
+      もっと知りたいと思わせることも、
+      デザインの大切な役割だと考えます。
+    </p>
   </div>
+</section>
+
+<!-- ===== まとめ ===== -->
+<div class="closing">
+  <div class="eyebrow">
+    FINDING DESIGN IN EVERYDAY LIFE
+  </div>
+
+  <h2>街そのものが、デザインの教材になる。</h2>
+
+  <p>
+    普段何気なく見ているロゴや看板も、<br>
+    少し視点を変えるだけで、
+    さまざまな工夫が見えてくる。
+  </p>
+
+  <p>
+    今回の観察を通して、
+    日常の中にあるデザインの面白さを発見しました。
+  </p>
 </div>
 
-<h1>二週目</h1>
+</main>
 
-<!-- 1つ目：BLUE BOTTLE COFFEE -->
-<div style="display: flex; align-items: flex-start; gap: 20px; margin-bottom: 30px;">
-    <img src="./images/PXL_20261026_043611633 (1).jpg" width="20%">
-    <div>
-        <h2>BLUE BOTTLE COFFEE</h2>
-        <p>10月26日にMARK ISで自分で撮影</p>
-        <p>ブルーボトルを青のシルエットで表している。</p>
-        <p>遠くから見てもカフェだと理解するのが難しく、近づいてお店を見てみたくなるような効果がある。</p>
-    </div>
-</div>
+<footer>
+  DESIGN OBSERVATION | DESIGN EXERCISE
+</footer>
 
-<!-- 2つ目：キシル -->
-<div style="display: flex; align-items: flex-start; gap: 20px; margin-bottom: 30px;">
-    <img src="./images/20261026_135104718.jpg" width="20%">
-    <div>
-        <h2>キシル</h2>
-        <p>10月26日にMARK ISで自分で撮影</p>
-        <p>木材を使った家具のお店。</p>
-        <p>xyが木のマークの横に書いてあるが、それだけではお店の名前すらわからないのがおもしろい。</p>
-    </div>
-</div>
-
-<!-- 3つ目：yogibo -->
-<div style="display: flex; align-items: flex-start; gap: 20px; margin-bottom: 30px;">
-    <img src="./images/20261026_134852186.jpg" width="20%">
-    <div>
-        <h2>yogibo</h2>
-        <p>10月26日にMARK ISで自分で撮影</p>
-        <p>文字全体が丸い形でできており、ゆったりとした雰囲気を与える。</p>
-        <p>gだけが水色であり、他の文字は白であるため、イメージとして落ち着くようなリラックスできるような配色になっている。</p>
-    </div>
-</div>
+</body>
+</html>

@@ -1,41 +1,451 @@
-<h1>観察</h1>
 
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 20px;">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>観察 | 日常に潜む6つの疑問</title>
 
-    <div>
-        <h3>電車でスマホを見ている人</h3>
-        <img src="./images/20261113_102413446.jpg" width="100%">
-        <p>みんな同じポーズ</p>
+<style>
+:root {
+  --blue: #344e70;
+  --dark: #242a32;
+  --gray: #65707d;
+  --light: #f5f7fa;
+  --line: #e1e6ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.9;
+}
+
+header {
+  max-width: 1050px;
+  margin: auto;
+  padding: 95px 25px 70px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(55px, 11vw, 100px);
+  letter-spacing: 6px;
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.catchcopy {
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.lead {
+  max-width: 700px;
+  color: var(--gray);
+  font-size: 15px;
+}
+
+main {
+  width: min(100% - 40px, 1050px);
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: block;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.5;
+  margin: 15px 0 25px;
+}
+
+h3 {
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+p {
+  color: var(--gray);
+  margin: 15px 0;
+}
+
+/* 観察写真の一覧 */
+.observation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 45px;
+  row-gap: 65px;
+  margin-top: 45px;
+}
+
+.observation {
+  min-width: 0;
+}
+
+.observation-number {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: var(--blue);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.observation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--light);
+}
+
+.observation h3 {
+  margin-top: 22px;
+}
+
+.observation-note {
+  border-left: 3px solid var(--blue);
+  padding-left: 18px;
+  margin-top: 18px;
+  color: var(--dark);
+  font-size: 15px;
+}
+
+/* 観察から考えたこと */
+.reflection {
+  max-width: 780px;
+}
+
+.quote {
+  border-left: 4px solid var(--blue);
+  padding: 12px 0 12px 27px;
+  margin: 40px 0;
+  font-size: clamp(22px, 4vw, 33px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.highlight {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+/* 締めくくり */
+.closing {
+  text-align: center;
+  padding: 95px 20px 110px;
+}
+
+.closing h2 {
+  color: var(--blue);
+  font-size: clamp(30px, 5vw, 45px);
+}
+
+footer {
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+  header {
+    padding: 65px 20px 45px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .observation-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .closing {
+    padding: 70px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- タイトル -->
+<header>
+  <div class="eyebrow">
+    DAILY OBSERVATIONS
+  </div>
+
+  <h1>観察</h1>
+
+  <div class="catchcopy">
+    当たり前の景色に、疑問を持つ。
+  </div>
+
+  <p class="lead">
+    電車の中、教室、駅のホーム、街角。<br>
+    毎日見ているはずの景色も、
+    少し立ち止まって観察すると、
+    思わず気になる瞬間が見えてくる。
+  </p>
+
+  <p class="lead">
+    日常の中で見つけた、
+    6つのちょっと不思議な光景を記録しました。
+  </p>
+</header>
+
+<main>
+
+<!-- 観察記録 -->
+<section>
+  <span class="section-label">
+    OBSERVATION RECORDS / 観察記録
+  </span>
+
+  <h2>日常で見つけた、6つの「なんで？」。</h2>
+
+  <p>
+    普段なら通り過ぎてしまうような光景に注目し、
+    そのとき感じた素朴な疑問や違和感をまとめました。
+  </p>
+
+  <div class="observation-grid">
+
+    <!-- 観察1 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 01</span>
+
+      <img
+        src="./images/20261113_102413446.jpg"
+        alt="電車でスマホを見ている人たち"
+      >
+
+      <h3>電車でスマホを見ている人</h3>
+
+      <p class="observation-note">
+        気づけば、みんな同じポーズ。
+        なぜスマホを見ている人は、
+        こんなにも似た姿勢になるのだろう。
+      </p>
+
+    </article>
+
+    <!-- 観察2 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 02</span>
+
+      <img
+        src="./images/20261113_102821267.jpg"
+        alt="授業中に寝ている人"
+      >
+
+      <h3>授業中に寝ている人</h3>
+
+      <p class="observation-note">
+        授業中は寝ているのに、
+        なぜか授業が終わるタイミングで目を覚ます。
+        あの絶妙なタイミングはどうやって分かるのだろう。
+      </p>
+
+    </article>
+
+    <!-- 観察3 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 03</span>
+
+      <img
+        src="./images/20261113_103130769.jpg"
+        alt="スーツ姿で道に寝ている人"
+      >
+
+      <h3>酔って道で寝ている人</h3>
+
+      <p class="observation-note">
+        スーツを着たまま道で寝ている。
+        朝起きたらどうするんだろう。
+        そのスーツで会社に行くのだろうか。
+      </p>
+
+    </article>
+
+    <!-- 観察4 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 04</span>
+
+      <img
+        src="./images/20261113_103533644.jpg"
+        alt="寒い日に半袖と半ズボンで歩いている人"
+      >
+
+      <h3>寒い日に半袖・半ズボンの人</h3>
+
+      <p class="observation-note">
+        周りは厚着をしているのに、
+        半袖と半ズボンで歩いている。
+        寒さの感じ方は、そんなにも違うのだろうか。
+      </p>
+
+    </article>
+
+    <!-- 観察5 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 05</span>
+
+      <img
+        src="./images/20261113_103840564.jpg"
+        alt="電車に駆け込んで乗車する人"
+      >
+
+      <h3>駆け込み乗車で挟まりながら乗る人</h3>
+
+      <p class="observation-note">
+        「間に合った！」と言っていたけれど、
+        ドアに挟まっている時点で、
+        それは本当に間に合っているのだろうか。
+      </p>
+
+    </article>
+
+    <!-- 観察6 -->
+    <article class="observation">
+
+      <span class="observation-number">OBSERVATION 06</span>
+
+      <img
+        src="./images/20261113_104254752.jpg"
+        alt="駅の階段前で焦って探し物をしている人"
+      >
+
+      <h3>物が見つからず焦っている人</h3>
+
+      <p class="observation-note">
+        駅のホームの階段前で、
+        とても焦りながら探し物をしている。
+        もう少し落ち着ける場所に移動してから
+        探してもいいのではないだろうか。
+      </p>
+
+    </article>
+
+  </div>
+</section>
+
+<!-- 観察から得た気づき -->
+<section>
+  <span class="section-label">
+    DISCOVERY / 観察からの発見
+  </span>
+
+  <h2>見慣れた景色にも、発見はある。</h2>
+
+  <div class="reflection">
+
+    <p>
+      今回の観察を通して、
+      日常生活には思っている以上に
+      不思議な行動や面白い瞬間があると感じました。
+    </p>
+
+    <p>
+      普段は何も考えずに見過ごしている光景でも、
+      <span class="highlight">
+        「なぜこの人はこうしているのだろう」
+      </span>
+      と考えてみることで、
+      新しい疑問が生まれます。
+    </p>
+
+    <div class="quote">
+      いつもの景色も、<br>
+      見方を変えれば面白くなる。
     </div>
 
-    <div>
-        <h3>授業中寝ている人</h3>
-        <img src="./images/20261113_102821267.jpg" width="100%">
-        <p>なぜ授業が終わるタイミングを察知して起きるのか</p>
-    </div>
+    <p>
+      特に面白いと感じたのは、
+      人によって当たり前だと思っている行動が
+      違うということです。
+    </p>
 
-    <div>
-        <h3>酔って道で寝ている人</h3>
-        <img src="./images/20261113_103130769.jpg" width="100%">
-        <p>スーツで寝て、朝起きたらどうするんだろう</p>
-    </div>
+    <p>
+      自分にとって不思議に思える行動にも、
+      その人なりの理由があるのかもしれません。
+    </p>
 
-    <div>
-        <h3>寒い日に半袖、半ズボンの外国人のお兄さん</h3>
-        <img src="./images/20261113_103533644.jpg" width="100%">
-        <p>寒くないのかな。</p>
-    </div>
+    <p>
+      観察は、ただ見るだけではなく、
+      <strong class="highlight">
+        自分とは違う考え方や行動に気づくきっかけ
+      </strong>
+      にもなると感じました。
+    </p>
 
-    <div>
-        <h3>駆け込みの乗車で挟まりながら乗る人</h3>
-        <img src="./images/20261113_103840564.jpg" width="100%">
-        <p>「間に合った！」と言っていたけど、間に合っていないと思う</p>
-    </div>
+  </div>
+</section>
 
-    <div>
-        <h3>物が見つからずめっちゃ焦っている人</h3>
-        <img src="./images/20261113_104254752.jpg" width="100%">
-        <p>駅のホームの階段前で探さなくても、</p>
-    </div>
+<!-- まとめ -->
+<div class="closing">
+
+  <div class="eyebrow">
+    FINDING QUESTIONS IN EVERYDAY LIFE
+  </div>
+
+  <h2>日常は、意外と面白い。</h2>
+
+  <p>
+    特別な出来事だけが、発見ではない。<br>
+    いつもの景色の中にも、
+    まだ気づいていない面白さがある。
+  </p>
+
+  <p>
+    何気ない「なんで？」を大切にすることが、<br>
+    新しいアイデアの第一歩になる。
+  </p>
 
 </div>
+
+</main>
+
+<footer>
+  OBSERVATION | DESIGN EXERCISE
+</footer>
+
+</body>
+</html>
+

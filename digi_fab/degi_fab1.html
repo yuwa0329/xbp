@@ -1,85 +1,624 @@
-<h1>クワガタピンセット</h1><br>
-<h2>手書きのスケッチ</h2><br>
-<img src="./images/PXL_20261024_000721784.jpg" width="40%"><br><br>
-<div>
-    <h2>完成品はこちら↓</h2>
-    <div style="display: flex; align-items: flex-start; gap: 20px;">
-  <img src="./images/PXL_20261024_003542181.jpg" width="40%">
-  <div>
-    <p>使いやすさと見た目を考えた結果、足がないほうが良いという判断になりました。</p>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クワガタピンセット | DIGITAL FABRICATION</title>
+
+<style>
+:root {
+  --green: #35654c;
+  --dark: #262d28;
+  --gray: #626c65;
+  --light: #f5f8f5;
+  --line: #e0e8e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.95;
+}
+
+main {
+  width: min(100% - 40px, 980px);
+  margin: 0 auto;
+}
+
+header {
+  max-width: 980px;
+  margin: auto;
+  padding: 95px 20px 65px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 66px);
+  line-height: 1.35;
+  letter-spacing: 2px;
+  margin: 16px 0 22px;
+}
+
+.catchcopy {
+  font-size: clamp(19px, 3.5vw, 27px);
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.lead {
+  color: var(--gray);
+  max-width: 680px;
+}
+
+section {
+  padding: 70px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: block;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 33px);
+  line-height: 1.5;
+  margin: 12px 0 28px;
+}
+
+h3 {
+  font-size: 20px;
+  margin: 30px 0 12px;
+}
+
+p {
+  color: var(--gray);
+  margin: 14px 0;
+}
+
+strong,
+.emphasis {
+  color: var(--green);
+}
+
+.story {
+  max-width: 760px;
+}
+
+.quote {
+  margin: 35px 0;
+  padding: 15px 0 15px 25px;
+  border-left: 4px solid var(--green);
+  font-size: clamp(21px, 4vw, 30px);
+  line-height: 1.7;
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.figure {
+  margin: 30px 0;
+}
+
+.figure-narrow {
+  max-width: 650px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  align-items: center;
+  margin: 35px 0;
+}
+
+.specification {
+  margin: 35px 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 45px;
+}
+
+.specification div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.specification span {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.specification strong {
+  font-size: 22px;
+}
+
+.concept-note {
+  background: var(--light);
+  border-left: 3px solid var(--green);
+  padding: 25px 30px;
+  margin: 30px 0;
+}
+
+.concept-note p {
+  margin: 0;
+}
+
+.learning-block {
+  padding: 35px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.learning-block:last-child {
+  border-bottom: none;
+}
+
+.learning-number {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.learning-block h3 {
+  margin-top: 10px;
+}
+
+.learning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 35px;
+  align-items: start;
+  margin-top: 25px;
+}
+
+.learning-layout .figure {
+  margin: 0;
+}
+
+.learning-layout p:first-child {
+  margin-top: 0;
+}
+
+.file-link {
+  display: inline-block;
+  color: var(--green);
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px solid var(--green);
+  padding: 8px 0;
+  margin-top: 15px;
+}
+
+.file-link:hover {
+  color: #234632;
+}
+
+.improvement {
+  max-width: 760px;
+}
+
+.improvement h3 {
+  padding-left: 15px;
+  border-left: 3px solid var(--green);
+}
+
+.closing {
+  padding: 85px 0 100px;
+  text-align: center;
+}
+
+.closing h2 {
+  color: var(--green);
+  font-size: clamp(27px, 5vw, 42px);
+}
+
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 65px 20px 45px;
+  }
+
+  section {
+    padding: 50px 0;
+  }
+
+  .two-column,
+  .learning-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .specification {
+    gap: 15px 25px;
+  }
+
+  .concept-note {
+    padding: 22px;
+  }
+
+  .closing {
+    padding: 65px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">DIGITAL FABRICATION PROJECT</div>
+
+  <h1>クワガタピンセット</h1>
+
+  <div class="catchcopy">
+    「なくさない」を、カタチにする。
   </div>
-</div>
-<a href="files/クワガタ.stl" >設計ファイルはこちら</a><br><br>
-<h2>作品の説明</h2>
-<div>
-    今回私はクワガタのピンセットを作成しました。<br>
-    サイズは長さ49㎜、幅20㎜、厚さ5㎜です。<br>
-    使い方として、つかむことのほかに引っ掛けることができます。<br>
-    例として、ピアスやネックレスなどつかみにくい小物を落としたときにフォークのように角の間に引っ掛けて取ります。<br>
-    裏面に磁石をつけることで張り付けておくことでリアルなクワガタのように見せています。<br><br>
-</div>
-<h2>なぜこの作品を作ろうという思いに至ったか</h2>
-<div>
-    一番初めにクワガタという案を思いついたのはグループに分かれて様々なピンセットの案を出したときです。<br>
-    講義の中で、～型のピンセットを考えてみようという時間がありました。<br>
-    そのタイミングでふと思いつきました。<br>
-    「～型とクワガタのガタって同じ言葉だ、（°口°）」<br>
-    調べてみたところ脚韻と言うらしいです！<br>
-    その後、既存のピンセットの改善点とそれを補うためのクワガタのメリットを考えました。<br>
-    そこで私は既存のピンセットで一番困ることは<span style="color: red;">使いたいときに見つからない</span>ことだと思いました。<br>
-    私の感覚ですが、ピンセットは急に必要になる場合がありますが、使った後に適当に置いてしまい、次に使うときに見つからなかったりします。<br>
-    そこでクワガタの形にして、クワガタと木の小物入れに磁石をつければ、無くさず、見つけやすく、見た目がかわいいなどメリットがたくさんあることに気づきました。<br><br>
-</div>
-<h2>制作プロセスの中で調べたこと、教えてもらったこと</h2>
 
-<!-- 1つ目 -->
-<div style="margin-bottom: 40px;">
-  <h2>1. 線は立体にできない</h2>
+  <p class="lead">
+    必要なときに、なぜか見つからない。<br>
+    そんな身近な不便を、クワガタという意外な形から考えた。
+    道具として使うだけでなく、飾ることも楽しめるピンセット。
+  </p>
+</header>
 
-  <div style="display: flex; align-items: flex-start; gap: 20px;">
-    <img src="./images/Screenshot 2026-10-24 130127.png"
-         style="width: 40%; height: auto;">
+<main>
 
-    <div style="flex: 1;">
-      <p>クワガタの体の線を表現するとき、始めは線を書いて、押し出しをしようとしていましたが、</p>
-      <p>線では押し出しができないため、長方形を細くしたものをつけることで線を表現できます。</p>
+<!-- ===== 発想のきっかけ ===== -->
+<section>
+  <span class="section-label">CONCEPT / 発想</span>
+
+  <h2>はじまりは、「ガタ」という言葉。</h2>
+
+  <div class="story">
+    <p>
+      この作品のアイデアが生まれたのは、
+      グループでさまざまな形のピンセットを考えていたときです。
+    </p>
+
+    <p>
+      授業で「〇〇型のピンセット」を考えている中、
+      ふと「型（ガタ）」と「クワガタ」の
+      「ガタ」が同じ音であることに気づきました。
+    </p>
+
+    <div class="quote">
+      「〇〇型」と「クワガタ」。<br>
+      言葉の共通点から、形のアイデアへ。
+    </div>
+
+    <p>
+      最初は何気ない言葉遊びでしたが、
+      クワガタの特徴をピンセットに取り入れれば、
+      見た目だけでなく機能にも意味を持たせられると考えました。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 解決したい問題 ===== -->
+<section>
+  <span class="section-label">PROBLEM / 着目した不便</span>
+
+  <h2>使いたいときに、見つからない。</h2>
+
+  <div class="story">
+    <p>
+      ピンセットは小さく、
+      普段はあまり意識しない道具です。
+      しかし、急に必要になることがあります。
+    </p>
+
+    <p>
+      使用後に適当な場所へ置いてしまうと、
+      次に使いたいときに見つからない。
+      私は、この小さな不便に注目しました。
+    </p>
+
+    <div class="concept-note">
+      <p>
+        <strong>考えた解決方法</strong><br>
+        クワガタ型のピンセットに磁石を取り付け、
+        木の小物入れなど、磁石を取り付けた収納場所に
+        貼り付けられるようにする。
+      </p>
+    </div>
+
+    <p>
+      これなら置き場所を決められるだけでなく、
+      まるでクワガタが木にとまっているようにも見えます。
+    </p>
+
+    <p>
+      <strong>「しまう」ことを「飾る」ことに変える。</strong>
+      そんな収納方法を目指しました。
+    </p>
+  </div>
+</section>
+
+<!-- ===== スケッチ ===== -->
+<section>
+  <span class="section-label">SKETCH / 初期アイデア</span>
+
+  <h2>手書きから形を考える。</h2>
+
+  <p>
+    まずは手書きのスケッチで、
+    クワガタの輪郭や角の形、
+    ピンセットとして使う部分を検討しました。
+  </p>
+
+  <figure class="figure figure-narrow">
+    <img
+      src="./images/PXL_20261024_000721784.jpg"
+      alt="クワガタピンセットの手書きスケッチ"
+    >
+    <figcaption>制作前に描いたスケッチ</figcaption>
+  </figure>
+</section>
+
+<!-- ===== 完成品 ===== -->
+<section>
+  <span class="section-label">PRODUCT / 完成作品</span>
+
+  <h2>クワガタらしさを残した、シンプルな形。</h2>
+
+  <div class="two-column">
+    <figure class="figure">
+      <img
+        src="./images/PXL_20261024_003542181.jpg"
+        alt="完成したクワガタピンセット"
+      >
+      <figcaption>完成したクワガタピンセット</figcaption>
+    </figure>
+
+    <div>
+      <p>
+        制作を進める中で、
+        クワガタの脚を付けるよりも、
+        脚がない方が使いやすく、
+        見た目もすっきりすると判断しました。
+      </p>
+
+      <p>
+        そこで最終的には脚を省略し、
+        特徴的な角や体の形を残した
+        シンプルなデザインに仕上げました。
+      </p>
     </div>
   </div>
-</div>
 
-<!-- 2つ目 -->
-<div style="margin-bottom: 40px;">
-  <h2>2. トリムの使い方</h2>
-
-  <div style="display: flex; align-items: flex-start; gap: 20px;">
-    <img src="./images/Screenshot 2026-10-24 131821.png"
-         style="width: 40%; height: auto;">
-
-    <div style="flex: 1;">
-      <p>ハサミのマークのトリムを使うことで、きれいな形を作ったり、時短にもつながります。</p>
-      <p>今回、クワガタの形は主に楕円と長方形で構成されています。</p>
-      <p>楕円同士を重ねて、頭の形を作ったり、長方形と楕円を合わせて昆虫のお尻の丸みを作ったりしました。</p>
-      <p>その際、とても役に立ったのはトリムです。</p>
-      <p>トリムでは線の交点から交点までを消すことができ、線の組み合わせで様々な形を作ることができます。</p>
-      <p>初めから自分で形を作るよりもきれいな形で簡単に作ることができ、とても便利です。</p>
+  <div class="specification">
+    <div>
+      <span>長さ</span>
+      <strong>49mm</strong>
+    </div>
+    <div>
+      <span>幅</span>
+      <strong>20mm</strong>
+    </div>
+    <div>
+      <span>厚さ</span>
+      <strong>5mm</strong>
     </div>
   </div>
+
+  <h3>つかむだけではない、もう一つの使い方。</h3>
+
+  <p>
+    ピンセットとして小さなものをつかむだけでなく、
+    クワガタの角の間にものを引っ掛ける使い方も考えました。
+  </p>
+
+  <p>
+    例えば、ピアスやネックレスなどの小物を落としたとき、
+    角を利用して拾い上げることを想定しています。
+  </p>
+
+  <a href="files/クワガタ.stl" class="file-link" download>
+    3D設計データ（STL）はこちら
+  </a>
+</section>
+
+<!-- ===== 制作プロセス ===== -->
+<section>
+  <span class="section-label">PROCESS / 制作過程</span>
+
+  <h2>作りながら学んだ、2つのこと。</h2>
+
+  <p>
+    Fusion 360を使って形を作る中で、
+    思い描いた形を実際の立体にするための
+    基本的な操作や考え方を学びました。
+  </p>
+
+  <!-- 学び1 -->
+  <div class="learning-block">
+    <span class="learning-number">LESSON 01</span>
+
+    <h3>線を立体にするには、幅が必要だった。</h3>
+
+    <div class="learning-layout">
+      <figure class="figure">
+        <img
+          src="./images/Screenshot 2026-10-24 130127.png"
+          alt="Fusion 360でクワガタの体の線を作る過程"
+        >
+        <figcaption>体の模様を作るためのスケッチ</figcaption>
+      </figure>
+
+      <div>
+        <p>
+          クワガタの体にある線を表現するとき、
+          最初はスケッチの線をそのまま押し出そうとしました。
+        </p>
+
+        <p>
+          しかし、線だけでは通常の押し出し操作で
+          立体を作ることができませんでした。
+        </p>
+
+        <p>
+          そこで細長い長方形を使い、
+          線に幅を持たせることで
+          立体的な形状として表現しました。
+        </p>
+
+        <p>
+          <strong>
+            平面上の線を、立体として成立する形に変える。
+          </strong>
+          その考え方を学びました。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 学び2 -->
+  <div class="learning-block">
+    <span class="learning-number">LESSON 02</span>
+
+    <h3>トリムを使えば、形づくりがもっと自由になる。</h3>
+
+    <div class="learning-layout">
+      <figure class="figure">
+        <img
+          src="./images/Screenshot 2026-10-24 131821.png"
+          alt="Fusion 360のトリム機能を使った制作過程"
+        >
+        <figcaption>トリムを活用した形状の調整</figcaption>
+      </figure>
+
+      <div>
+        <p>
+          クワガタの形は、主に楕円と長方形を
+          組み合わせて作りました。
+        </p>
+
+        <p>
+          頭部では楕円同士を重ね、
+          胴体では長方形と楕円を組み合わせることで、
+          昆虫らしい丸みを表現しています。
+        </p>
+
+        <p>
+          その際に役立ったのが
+          <strong>トリム機能</strong>です。
+        </p>
+
+        <p>
+          図形が交差した部分の不要な線を削除することで、
+          複数の基本図形から
+          きれいな輪郭を作ることができました。
+        </p>
+
+        <p>
+          一から複雑な線を描くのではなく、
+          <strong>単純な図形を組み合わせて形を作る</strong>
+          方法を学びました。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 改善点 ===== -->
+<section>
+  <span class="section-label">IMPROVEMENT / 今後の課題</span>
+
+  <h2>形の面白さから、使いやすさへ。</h2>
+
+  <div class="improvement">
+    <p>
+      今回はクワガタらしい見た目を重視したため、
+      ピンセットとしてものをつかむ部分が
+      小さくなってしまいました。
+    </p>
+
+    <h3>手全体で持てる形へ</h3>
+
+    <p>
+      今後はパソコンのマウスのように、
+      手全体で握って使用できる構造にすることで、
+      操作性を高められると考えています。
+    </p>
+
+    <h3>軽い力で操作できる仕組みへ</h3>
+
+    <p>
+      さらに、角の部分にばねを取り入れることで、
+      より軽い力で操作できる仕組みも検討したいです。
+    </p>
+
+    <p>
+      見た目の面白さを残しながら、
+      道具としての使いやすさを高めることが
+      今後の課題です。
+    </p>
+  </div>
+</section>
+
+<!-- ===== まとめ ===== -->
+<div class="closing">
+  <div class="eyebrow">FINAL THOUGHTS</div>
+
+  <h2>小さな不便を、面白い発想で。</h2>
+
+  <p>
+    何気ない言葉遊びから生まれたアイデアを、<br>
+    日常の不便を解決する道具へ。
+  </p>
+
+  <p>
+    使いやすさと遊び心の両立を目指した、<br>
+    クワガタピンセット。
+  </p>
 </div>
 
-<!-- 改善点 -->
-<div style="margin-bottom: 40px;">
-  <h2>改善点と実用化するには</h2>
-  <p>今回は形を重視したため、ピンセットとなるつかむ部分が小さくなってしまったが、パソコンのマウスのように手で持つピンセットとして、使えるようになると利便性が上がると思いました。</p>
-    <p>加えて、角にばねを使ったりすることでもっと軽い力で握ることができると考えました。</p>
-</div>
+</main>
 
+<footer>
+  KUWAGATA TWEEZERS | DIGITAL FABRICATION
+</footer>
 
-
-
-
-
-</div>
-
-
-
-
+</body>
+</html>

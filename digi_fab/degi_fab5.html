@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGE GEAR | 年齢確認に、遊び心を。</title>
+
+<style>
+:root {
+  --gold: #a58245;
+  --dark: #292722;
+  --gray: #686660;
+  --light: #faf8f4;
+  --line: #e8e2d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.95;
+}
+
+header {
+  max-width: 1000px;
+  margin: auto;
+  padding: 95px 25px 70px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(55px, 11vw, 100px);
+  letter-spacing: 5px;
+  color: var(--gold);
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.catchcopy {
+  font-size: clamp(21px, 4vw, 32px);
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.lead {
+  max-width: 720px;
+  color: var(--gray);
+}
+
+main {
+  width: min(100% - 40px, 1000px);
+  margin: auto;
+}
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.5;
+  margin: 15px 0 30px;
+}
+
+h3 {
+  font-size: 21px;
+  margin: 25px 0 12px;
+}
+
+p {
+  color: var(--gray);
+  margin: 15px 0;
+}
+
+strong {
+  color: var(--gold);
+}
+
+.story {
+  max-width: 790px;
+}
+
+/* 強調した文章 */
+.quote {
+  border-left: 4px solid var(--gold);
+  padding: 15px 0 15px 28px;
+  margin: 40px 0;
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+/* 完成写真 */
+.product-photo {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.product-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+figcaption {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* YouTube動画 */
+.video-area {
+  max-width: 900px;
+  margin: 45px auto;
+}
+
+.video-area h3 {
+  margin-bottom: 12px;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f5f3ee;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* 動画をまだ登録していないとき */
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.play-symbol {
+  font-size: 52px;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.video-placeholder p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.video-caption {
+  color: var(--gray);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* 仕組みの解説 */
+.feature {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 30px;
+  padding: 35px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature:last-child {
+  border-bottom: none;
+}
+
+.feature-title {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.feature h3 {
+  margin: 0 0 12px;
+}
+
+.feature p {
+  margin: 0 0 12px;
+}
+
+/* 使用方法 */
+.experience {
+  background: var(--light);
+  padding: 35px 40px;
+  margin: 35px 0;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 20px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-item:last-child {
+  border-bottom: none;
+}
+
+.experience-number {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 26px;
+}
+
+.experience-item h3 {
+  margin: 0 0 8px;
+}
+
+.experience-item p {
+  margin: 0;
+}
+
+/* 制作方法 */
+.material {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.material h3 {
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.material p {
+  margin: 0 0 12px;
+}
+
+/* 補足説明 */
+.note {
+  background: var(--light);
+  border-left: 3px solid var(--gold);
+  padding: 25px 30px;
+  margin: 30px 0;
+}
+
+.note p {
+  margin: 0;
+}
+
+/* 最後の文章 */
+.closing {
+  text-align: center;
+  padding: 100px 20px 115px;
+}
+
+.closing h2 {
+  color: var(--gold);
+  font-size: clamp(37px, 7vw, 66px);
+}
+
+footer {
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* スマホ対応 */
+@media (max-width: 700px) {
+  header {
+    padding: 65px 20px 45px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 28px 0;
+  }
+
+  .experience {
+    padding: 20px;
+  }
+
+  .experience-item {
+    grid-template-columns: 45px 1fr;
+    gap: 12px;
+  }
+
+  .note {
+    padding: 22px;
+  }
+
+  .closing {
+    padding: 70px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- タイトル -->
+<header>
+  <div class="eyebrow">
+    DIGITAL FABRICATION PROJECT
+  </div>
+
+  <h1>AGE GEAR</h1>
+
+  <div class="catchcopy">
+    年齢確認に、ほんの少しの遊び心を。
+  </div>
+
+  <p class="lead">
+    当たり前に行われる年齢確認。<br>
+    その一瞬を、少しだけ楽しいものにできないだろうか。
+  </p>
+
+  <p class="lead">
+    歯車を回すという小さな動作に、<br>
+    「ありがとう」の気持ちを込めた作品。
+  </p>
+</header>
+
+<main>
+
+<!-- コンセプト -->
+<section>
+  <span class="section-label">
+    CONCEPT / 作品の発想
+  </span>
+
+  <h2>必要な手続きに、楽しさを加える。</h2>
+
+  <div class="story">
+    <p>
+      コンビニエンスストアなどで行われる年齢確認は、
+      商品を販売するうえで必要な手続きです。
+    </p>
+
+    <p>
+      しかし、お客さんにとっては
+      少し面倒に感じられることもあり、
+      店員にとっても協力をお願いする場面になります。
+    </p>
+
+    <p>
+      そこで考えたのが、
+      <strong>年齢確認に遊び心を取り入れる</strong>
+      というアイデアです。
+    </p>
+
+    <div class="quote">
+      ただの手続きを、<br>
+      ちょっと楽しい体験に。
+    </div>
+
+    <p>
+      AGE GEARは、
+      歯車を回すというシンプルな動作を通して、
+      年齢確認への協力に感謝を伝える作品です。
+    </p>
+
+    <p>
+      いつもの手続きに、
+      小さな楽しさや印象に残る瞬間を加えることを
+      目指しました。
+    </p>
+  </div>
+</section>
+
+<!-- 完成作品 -->
+<section>
+  <span class="section-label">
+    PRODUCT / 完成作品
+  </span>
+
+  <h2>歯車の動きで、「ありがとう」を伝える。</h2>
+
+  <p>
+    AGE GEARは、大きさの異なる3つの歯車と、
+    透明なアクリル板を組み合わせた手動式の装置です。
+  </p>
+
+  <p>
+    一番大きな歯車には、
+    「ありがとう」と書かれた立体的なプレートを
+    取り付けました。
+    歯車と一緒にプレートが回転することで、
+    感謝の言葉に動きを加えています。
+  </p>
+
+  <!-- 完成写真 -->
+  <figure class="product-photo">
+   <img src="./images/original_1da4f9de-1293-42e6-b30c-9b9088fe1829_PXL_20261213_135950628.jpg" width="100%"> 
+    <figcaption>
+      AGE GEAR / 完成した作品
+    </figcaption>
+  </figure>
+
+  <div class="note">
+    <p>
+      <strong>AGE GEARという名前について</strong><br>
+      AGEは「年齢」、GEARは「歯車」を意味します。
+      年齢確認と歯車の仕組みを組み合わせた
+      オリジナルの製品名です。
+    </p>
+  </div>
+</section>
+
+<!-- YouTube動画 -->
+<section>
+  <span class="section-label">
+    MOVIE / 動作動画
+  </span>
+
+  <h2>実際に動くAGE GEAR。</h2>
+
+  <p>
+    写真だけでは伝わりにくい、
+    3つの歯車が連動して回転する様子を
+    動画で紹介するためのスペースです。
+  </p>
+
+  <div class="video-area">
+
+    <h3>AGE GEAR｜動作紹介</h3>
+
+    <div class="video-frame">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/EkntbTNsPxc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+     
+
+    </div>
+
+    <p class="video-caption">
+      3つの歯車が連動する仕組みと、
+      「ありがとう」のプレートの動きを紹介。
+    </p>
+
+  </div>
+</section>
+
+<!-- 製品の仕組み -->
+<section>
+  <span class="section-label">
+    MECHANISM / 製品の仕組み
+  </span>
+
+  <h2>シンプルな構造に込めた工夫。</h2>
+
+  <div class="feature">
+    <div class="feature-title">歯車の連動</div>
+
+    <div>
+      <h3>一つの動きが、次の動きにつながる。</h3>
+      <p>
+        大・中・小の3つの歯車をかみ合わせ、
+        一つの歯車を回すことで、
+        ほかの歯車も連動して回転します。
+      </p>
+      <p>
+        大きさによって回転速度が異なり、
+        隣り合う歯車は反対方向に回転する仕組みです。
+      </p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-title">感謝のプレート</div>
+
+    <div>
+      <h3>言葉と動きを、一つにする。</h3>
+      <p>
+        一番大きな歯車に、
+        「ありがとう」のプレートを取り付けました。
+      </p>
+      <p>
+        プレートは常に見える状態で、
+        歯車とともに回転します。
+      </p>
+      <p>
+        感謝の言葉をただ表示するのではなく、
+        動きを取り入れたメッセージとして表現しました。
+      </p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-title">透明なアクリル板</div>
+
+    <div>
+      <h3>仕組みを隠さず、見せる。</h3>
+      <p>
+        歯車を支える背面板には、
+        厚さ5mmの透明なアクリル板を使用しました。
+      </p>
+      <p>
+        透明な素材を選ぶことで、
+        歯車の形や配置を際立たせながら、
+        作品全体をすっきりとした印象にしています。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 使用イメージ -->
+<section>
+  <span class="section-label">
+    EXPERIENCE / 使用イメージ
+  </span>
+
+  <h2>年齢確認を、小さな体験に変える。</h2>
+
+  <p>
+    コンビニエンスストアなどでの
+    年齢確認の場面を想定しています。
+  </p>
+
+  <div class="experience">
+
+    <div class="experience-item">
+      <div class="experience-number">01</div>
+      <div>
+        <h3>年齢確認を行う</h3>
+        <p>
+          店員が通常どおり年齢確認を行います。
+          AGE GEAR自体に年齢を判定する機能はありません。
+        </p>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <div class="experience-number">02</div>
+      <div>
+        <h3>歯車を回す</h3>
+        <p>
+          年齢確認への協力後、
+          歯車を回すことで
+          大きさの異なる3つの歯車が連動します。
+        </p>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <div class="experience-number">03</div>
+      <div>
+        <h3>「ありがとう」を届ける</h3>
+        <p>
+          大きな歯車に取り付けた
+          「ありがとう」のプレートが回転し、
+          協力に対する感謝の気持ちを表現します。
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <p>
+    事務的になりがちな手続きに
+    遊び心を加えることで、
+    ちょっとしたコミュニケーションを
+    生み出すことを目指しました。
+  </p>
+</section>
+
+<!-- 制作方法 -->
+<section>
+  <span class="section-label">
+    FABRICATION / 制作方法
+  </span>
+
+  <h2>デジタル上の設計を、実際に動く形へ。</h2>
+
+  <p>
+    Fusion 360による設計、
+    3Dプリンターによる造形、
+    アクリル板を使った組み立てを行いました。
+  </p>
+
+  <div class="material">
+    <h3>Fusion 360｜設計</h3>
+    <p>
+      3つの歯車や回転軸、
+      「ありがとう」のプレートなどを設計しました。
+    </p>
+    <p>
+      歯車同士が正しくかみ合うように、
+      大きさや配置を考えました。
+    </p>
+  </div>
+
+  <div class="material">
+    <h3>3Dプリンター｜造形</h3>
+    <p>
+      設計した歯車やパーツを
+      3Dプリンターで出力しました。
+    </p>
+    <p>
+      実物の歯車を組み合わせることで、
+      回転が連動する仕組みを形にしました。
+    </p>
+  </div>
+
+  <div class="material">
+    <h3>アクリル板｜背面構造</h3>
+    <p>
+      歯車を支える部分には、
+      厚さ5mmの透明なアクリル板を使用しました。
+    </p>
+    <p>
+      異なる素材を組み合わせることで、
+      歯車の立体感を引き立たせながら
+      すっきりとした外観に仕上げています。
+    </p>
+  </div>
+
+  <h3>試作を通して学んだこと</h3>
+
+  <p>
+    制作の途中では、
+    回転軸と歯車の穴がうまくはまらないなど、
+    実物を組み立てて初めて分かる問題がありました。
+  </p>
+
+  <p>
+    そこで部品の寸法や組み合わせ方を調整し、
+    実際に動かせる仕組みを目指しました。
+  </p>
+
+  <p>
+    この経験から、
+    <strong>
+      デジタル上で設計することと、
+      実際に使えるものを作ることの違い
+    </strong>
+    を学びました。
+  </p>
+</section>
+
+<!-- 作品に込めた考え -->
+<section>
+  <span class="section-label">
+    DESIGN THINKING / 作品に込めた考え
+  </span>
+
+  <h2>便利にするだけが、デザインではない。</h2>
+
+  <div class="story">
+
+    <p>
+      AGE GEARは、年齢確認を自動化するための
+      装置ではありません。
+    </p>
+
+    <p>
+      私が考えたのは、
+      <strong>すでにある行動の感じ方を変える</strong>
+      ということです。
+    </p>
+
+    <p>
+      年齢確認という行為は同じでも、
+      歯車を回すという動作を加えることで、
+      その時間が少し楽しく感じられるかもしれません。
+    </p>
+
+    <p>
+      また、「ありがとう」の言葉を
+      作品の動きと結びつけることで、
+      感謝の気持ちを伝える工夫にもなります。
+    </p>
+
+    <div class="quote">
+      行動は同じでも、<br>
+      体験は変えられる。
+    </div>
+
+    <p>
+      AGE GEARは、
+      日常の当たり前に少し違う視点を加え、
+      遊び心によって新しい価値を生み出すことを
+      目指した作品です。
+    </p>
+
+  </div>
+</section>
+
+<!-- まとめ -->
+<div class="closing">
+  <div class="eyebrow">
+    SMALL ACTION, NEW EXPERIENCE
+  </div>
+
+  <h2>ありがとう。</h2>
+
+  <p>
+    一つの歯車が、次の歯車を動かすように。<br>
+    小さな工夫が、誰かの気持ちを動かすかもしれない。
+  </p>
+
+  <p>
+    AGE GEARは、そんな発想から生まれた作品です。
+  </p>
+</div>
+
+</main>
+
+<footer>
+  AGE GEAR | DIGITAL FABRICATION PROJECT
+</footer>
+
+</body>
+</html>

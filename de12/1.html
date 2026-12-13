@@ -1,99 +1,1027 @@
-<h1>第１回まとめ</h1><br>
-<div>
-                <h3>gitとは</h3>
-                <div style="border: 2px solid black;
-                padding: 10px;">
-                gitとは、<span style="color: red;">ファイルの変更内容を記録し、管理するためのツール</span>である。<br>
-                変更前の状態を確認したり、以前の状態に戻したりできるため、作業を効率的に進められる。<br>
-                gitを活用することで、次のようなことが可能になる。<br>
-<ul>
-    <li>ファイルがどのように変更されたかを確認できる</li>
-    <li>問題が発生した際に、変更の経緯を調べられる</li>
-    <li>複数人で変更内容を管理しやすくなる</li>
-</ul>                
-このように、gitはファイルの管理だけでなく、問題への対応やチームでの共同作業にも役立つ。
-                </div><br><br>
-               
 
-<h3>gitを利用する際に出てくる用語</h3>
-<div style="border: 2px solid black;
-                padding: 10px;">
-<ol>
-    <li>リポジトリ（repository）</li>
-    ファイルやその変更履歴を管理するための保管場所である。<br><br>
-    主に、次の２種類がある。<br>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-ローカルリポジトリ：自分のパソコン内でファイルや変更履歴を管理する保管場所<br>
-リモートリポジトリ：ネットワーク上に置かれ、複数人で共有できる保管場所<br>
-簡単な図はこちら↓<br>
-<img src="./images/PXL_20261012_063214523.jpg" width="30%"><br>
+<title>第1回まとめ </title>
 
-     <li>コミット（commit）</li>
-     ファイルの変更内容を記録として保存する操作である。<br><br>
-     コミットする際に、変更した内容が分かるメッセージをつけることができる。<br>
-     これにより、後から履歴を確認したときにどのような変更を行ったのか把握しやすくなる。
-</ol>
-</div><br><br>
+<style>
+/* ===== 基本デザイン ===== */
+:root {
+  --bg: #ffffff;
+  --text: #202b38;
+  --gray: #607080;
+  --blue: #2563a6;
+  --light-blue: #f2f7fc;
+  --line: #dce5ef;
+  --code-bg: #f3f5f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.9;
+}
+
+a {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+/* ===== タイトル ===== */
+header {
+  text-align: center;
+  padding: 85px 25px 75px;
+  border-bottom: 1px solid var(--line);
+}
+
+.small-title {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--blue);
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 70px);
+  letter-spacing: 3px;
+  margin: 20px 0;
+  line-height: 1.3;
+}
+
+.catchcopy {
+  font-size: clamp(18px, 3.5vw, 26px);
+  font-weight: bold;
+  margin: 20px 0 30px;
+}
+
+.intro {
+  max-width: 700px;
+  margin: auto;
+  color: var(--gray);
+  font-size: 15px;
+}
+
+/* ===== メイン ===== */
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 25px 75px;
+}
+
+section {
+  padding: 65px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+  color: var(--blue);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.5;
+  margin: 15px 0 30px;
+}
+
+h3 {
+  font-size: 21px;
+  margin: 35px 0 15px;
+}
+
+h4 {
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+p {
+  color: var(--gray);
+  margin: 15px 0;
+}
+
+.highlight {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+/* ===== 重要な説明 ===== */
+.message {
+  border-left: 4px solid var(--blue);
+  padding: 15px 25px;
+  margin: 35px 0;
+  font-size: clamp(19px, 3.5vw, 27px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+/* ===== 情報カード ===== */
+.info-box {
+  background: var(--light-blue);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 30px;
+  margin: 30px 0;
+}
+
+.info-box h3 {
+  margin-top: 0;
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== できること ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.feature {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 25px;
+  background: #fff;
+}
+
+.feature-number {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  color: var(--blue);
+}
+
+.feature h4 {
+  margin: 12px 0;
+}
+
+.feature p {
+  font-size: 14px;
+}
+
+/* ===== 用語解説 ===== */
+.term {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.term:last-child {
+  border-bottom: none;
+}
+
+.term-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.term h3 {
+  margin: 8px 0 15px;
+}
+
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.term-card {
+  background: var(--light-blue);
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.term-card h4 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+/* ===== 写真 ===== */
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.photo-box {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.photo-caption {
+  text-align: center;
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* ===== 比較表 ===== */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 35px 0;
+}
+
+.compare th,
+.compare td {
+  border: 1px solid var(--line);
+  padding: 18px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare th {
+  background: var(--light-blue);
+  color: var(--blue);
+  font-weight: bold;
+}
+
+/* ===== HTMLタグ一覧 ===== */
+.tag-list {
+  display: grid;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.tag-item {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 22px;
+}
+
+.tag-item p {
+  margin: 0;
+}
+
+code {
+  font-family: Consolas, monospace;
+  color: var(--blue);
+  background: var(--code-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* ===== コードの例 ===== */
+.code-example {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 25px;
+  margin: 25px 0;
+  overflow-x: auto;
+}
+
+pre {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+pre code {
+  background: none;
+  color: var(--text);
+  padding: 0;
+}
+
+/* ===== 参考文献 ===== */
+.references {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.references h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.references ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+
+.references li {
+  padding: 7px 0;
+}
+
+/* ===== まとめ ===== */
+.final {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.final h2 {
+  color: var(--blue);
+  font-size: clamp(27px, 5vw, 42px);
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 750px) {
+  header {
+    padding: 65px 20px;
+  }
+
+  main {
+    padding: 0 20px 45px;
+  }
+
+  section {
+    padding: 50px 0;
+  }
+
+  .feature-grid,
+  .term-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tag-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .info-box,
+  .references {
+    padding: 22px;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== タイトル ===== -->
+<header>
+
+  <div class="small-title">
+    DESIGN EXERCISE / LECTURE 01
+  </div>
+
+  <h1>第1回まとめ</h1>
+
+  <div class="catchcopy">
+    Web制作の基礎を知る。
+  </div>
+
+  <p class="intro">
+    Webサイトは、どのように作られ、管理されているのか。<br>
+    第1回の講義では、Git・GitHub・HTMLについて学びました。<br>
+    それぞれの役割と基本的な仕組みを整理します。
+  </p>
+
+</header>
+
+<main>
+
+<!-- ===== Gitとは ===== -->
+<section>
+
+  <div class="section-label">
+    01 / VERSION CONTROL
+  </div>
+
+  <h2>Gitとは何か。</h2>
+
+  <p>
+    Git（ギット）とは、
+    <span class="highlight">
+      ファイルの変更履歴を記録・管理するためのツール
+    </span>
+    です。
+  </p>
+
+  <p>
+    ファイルを編集するとき、
+    いつ、どのような変更を行ったのかを
+    記録しておくことができます。
+  </p>
+
+  <p>
+    これにより、変更前の状態を確認したり、
+    必要に応じて以前の状態に戻したりすることが可能になります。
+  </p>
+
+  <div class="message">
+    変更を記録することは、<br>
+    安心して新しい挑戦をすることにつながる。
+  </div>
+
+  <h3>Gitを使うメリット</h3>
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <div class="feature-number">01</div>
+
+      <h4>変更履歴の管理</h4>
+
+      <p>
+        ファイルがいつ、
+        どのように変更されたのかを
+        確認できます。
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">02</div>
+
+      <h4>問題への対応</h4>
+
+      <p>
+        問題が発生した際に、
+        変更の経緯を調べたり、
+        過去の状態に戻したりできます。
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">03</div>
+
+      <h4>共同作業</h4>
+
+      <p>
+        複数人で作業する際にも、
+        変更内容を整理しながら
+        プロジェクトを管理できます。
+      </p>
+    </div>
+
+  </div>
+
+  <p>
+    このようにGitは、
+    単にファイルを保存するだけでなく、
+    制作過程を記録し、
+    安全かつ効率的に作業を進めるための仕組みです。
+  </p>
+
+</section>
 
 
-<h3>gitとgithabの違いとは</h3>
-<div style="border: 2px solid black;
-                padding: 10px;">
-gitとは、ファイルの変更履歴を記録・管理するためのツールである。<br>
-一方、githubはgitで管理しているプロジェクトをインターネット上で保存・共有できるサービスである。<br>
-githubには、次のような活用方法がある。<br>
-<ul>
-    <li>プロジェクトのファイルをオンラインで保管する</li>
-    <li>チームメンバーと内容を共有する</li>
-    <li>公開されているほかの人のプロジェクトを閲覧する</li>
-    <li>自分の制作物を公開し、ポートフォリオとして活用する</li>
-</ul>           
-つまり
-<span style="color: blue;">gitは変更履歴を管理するための仕組みであり、githubはその仕組みを利用したプロジェクトの保管や共有を支援するサービスである。</span>
+<!-- ===== Gitの用語 ===== -->
+<section>
+
+  <div class="section-label">
+    02 / BASIC TERMINOLOGY
+  </div>
+
+  <h2>Gitで使われる基本用語。</h2>
+
+  <p>
+    Gitを理解するためには、
+    まず「リポジトリ」と「コミット」という
+    2つの用語を知ることが大切です。
+  </p>
+
+  <!-- リポジトリ -->
+  <div class="term">
+
+    <div class="term-label">TERM 01</div>
+
+    <h3>リポジトリ（Repository）</h3>
+
+    <p>
+      リポジトリとは、
+      ファイルやその変更履歴を
+      管理するための保管場所です。
+    </p>
+
+    <p>
+      主に次の2種類があります。
+    </p>
+
+    <div class="term-grid">
+
+      <div class="term-card">
+        <h4>ローカルリポジトリ</h4>
+
+        <p>
+          自分のパソコン内にあるリポジトリです。
+          手元の環境でファイルや変更履歴を管理できます。
+        </p>
+      </div>
+
+      <div class="term-card">
+        <h4>リモートリポジトリ</h4>
+
+        <p>
+          ネットワーク上にあるリポジトリです。
+          ほかの人とプロジェクトを共有する際に役立ちます。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 元の画像を維持 -->
+    <div class="photo-box">
+
+      <img
+        src="./images/PXL_20261012_063214523.jpg"
+        alt="ローカルリポジトリとリモートリポジトリの説明図"
+        class="photo"
+      >
+
+      <p class="photo-caption">
+        リポジトリの仕組みを表した図
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- コミット -->
+  <div class="term">
+
+    <div class="term-label">TERM 02</div>
+
+    <h3>コミット（Commit）</h3>
+
+    <p>
+      コミットとは、
+      ファイルの変更内容を履歴として
+      記録する操作です。
+    </p>
+
+    <p>
+      コミットする際には、
+      どのような変更を行ったのかが分かる
+      メッセージをつけることができます。
+    </p>
+
+    <div class="info-box">
+
+      <h3>コミットメッセージの例</h3>
+
+      <p>
+        <code>トップページのタイトルを変更</code>
+      </p>
+
+      <p>
+        <code>作品紹介に写真を追加</code>
+      </p>
+
+      <p>
+        <code>スマートフォン用の表示を修正</code>
+      </p>
+
+    </div>
+
+    <p>
+      このような記録を残しておくことで、
+      後から変更履歴を見たときに、
+      どのような作業を行ったのか理解しやすくなります。
+    </p>
+
+  </div>
+
+</section>
 
 
-</div><br><br>
-参考文献<br>
-<a href="https://recruit.sk-engineers.jp/blog/git-github-beginners//" target="_blank">【図解】GitとGitHubって何？初心者向けにやさしく解説（外部サイト）</a><br>
-<a href="https://labmemo.com/git-usage-beginner-guide/" target="_blank">Git使い方初心者：今日から始めるバージョン管理の基本（外部サイト）</a><br><br>
-<h3>htmlとは</h3>
-<div style="border: 2px solid black;
-                padding: 10px;">
- htmlとは,<span style="color: red;">Webサイトの文章や画像などの内容やレイアウトを作るための言語であり、HyperText Markup Language の略</span>である。 <br>
- htmlは<span style="color: red;">「マークアップ言語」</span>と呼ばれ、見出し、段落と区別をつけられるようにする作業のことである。<br>
- htmlを使うことで様々なことができる
- <ul>
-    <li>自分のページを作る</li>
-    <li>文章を見やすく工夫したり、リンクや画像を貼る</li>
-</ul><br><br>
-htmlは<と>で囲まれているタグと呼ばれるものを使って書いていく。<br>
-始まりは<  >であり、終わりは</  >とスラッシュが入る。<br><br>
-タグの中でもよく利用されるものを紹介する<br>
-<ul>
-    <li>h1〜h6     見出しを作るときに使い、h1が一番大きい</li>
-    <li>img     画像を表示するときに用いる</li>
-    <li>ul/ li     箇条書きをするときに用いる</li>
-        liは1.や2.などの数字付き<br>
-        ulは数字なしの箇条書き
-    <li>br     改行するときに用いる</li>
-</ul><br>
-今回紹介したものは一部であり、タグは100種類以上あるためタグの一覧が載っているサイトのリンクを貼っておきます。<br>
- <a href="https://zero-plus.io/media/html-tags-and-usage/" target="_blank">【初心者向け】HTMLタグ一覧！80タグの用途を解説（コピペOKサンプルコード付き）（外部サイト）</a><br>
- htmlについて学ぶことでウェブの構造を理解することができ、新たな視点からウェブを見ることにつながります。
- </div><br>
- 参考文献<br>
- <a href="https://zero-plus.io/media/html-tags-and-usage/" target="_blank">【初心者向け】HTMLタグ一覧！80タグの用途を解説（コピペOKサンプルコード付き）（外部サイト）</a><br>
-<a href="https://start-web-programming.com/blog/html-for-beginners/" target="_blank">HTMLとは？初心者向けにわかりやすく解説【中高生向け】（外部サイト）</a><br>
+<!-- ===== GitとGitHub ===== -->
+<section>
+
+  <div class="section-label">
+    03 / GIT & GITHUB
+  </div>
+
+  <h2>GitとGitHubは何が違うのか。</h2>
+
+  <p>
+    GitとGitHubは名前が似ていますが、
+    それぞれ異なる役割を持っています。
+  </p>
+
+  <table class="compare">
+
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>Git</th>
+        <th>GitHub</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <th>役割</th>
+        <td>変更履歴の管理</td>
+        <td>プロジェクトの保存・共有</td>
+      </tr>
+
+      <tr>
+        <th>種類</th>
+        <td>バージョン管理ツール</td>
+        <td>Gitを利用したWebサービス</td>
+      </tr>
+
+      <tr>
+        <th>主な用途</th>
+        <td>変更の記録や復元</td>
+        <td>公開や共同開発</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <div class="message">
+    Gitは「変更を管理する仕組み」。<br>
+    GitHubは「保存・共有する場所」。
+  </div>
+
+  <h3>GitHubでできること</h3>
+
+  <div class="info-box">
+
+    <ul>
+      <li>プロジェクトのファイルをオンラインで保管する</li>
+      <li>チームメンバーと内容を共有する</li>
+      <li>公開されているほかの人のプロジェクトを見る</li>
+      <li>自分の制作物を公開する</li>
+      <li>ポートフォリオとして活用する</li>
+    </ul>
+
+  </div>
+
+  <p>
+    つまり、Gitで制作過程を管理し、
+    GitHubを利用してその成果を保存・共有することで、
+    Web制作をより便利に進めることができます。
+  </p>
+
+  <div class="references">
+
+    <h3>参考文献</h3>
+
+    <ul>
+      <li>
+        <a
+          href="https://recruit.sk-engineers.jp/blog/git-github-beginners//"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          【図解】GitとGitHubって何？
+          初心者向けにやさしく解説
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="https://labmemo.com/git-usage-beginner-guide/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Git使い方初心者：
+          今日から始めるバージョン管理の基本
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+</section>
 
 
-         
+<!-- ===== HTMLとは ===== -->
+<section>
+
+  <div class="section-label">
+    04 / HTML BASICS
+  </div>
+
+  <h2>HTMLとは何か。</h2>
+
+  <p>
+    HTMLとは、
+    <span class="highlight">
+      Webページの文章や画像などの構造を作るための言語
+    </span>
+    です。
+  </p>
+
+  <p>
+    正式名称は
+    <strong>HyperText Markup Language</strong>
+    です。
+  </p>
+
+  <p>
+    HTMLは「マークアップ言語」と呼ばれ、
+    見出し・段落・画像・リンクなどの意味や構造を
+    タグを使って指定します。
+  </p>
+
+  <p>
+    HTMLでページの構造を作り、
+    CSSで文字の色や大きさ、
+    レイアウトなどの見た目を整えることができます。
+  </p>
+
+  <div class="message">
+    HTMLは、Webページの骨組みを作る言語。
+  </div>
+
+  <h3>HTMLでできること</h3>
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <div class="feature-number">01</div>
+
+      <h4>文章を整理する</h4>
+
+      <p>
+        見出しや段落を設定し、
+        内容を分かりやすくまとめられます。
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">02</div>
+
+      <h4>画像を表示する</h4>
+
+      <p>
+        写真やイラストを配置し、
+        視覚的に情報を伝えられます。
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">03</div>
+
+      <h4>リンクをつなぐ</h4>
+
+      <p>
+        別のWebページやファイルへ移動する
+        リンクを設定できます。
+      </p>
+    </div>
+
+  </div>
+
+</section>
 
 
+<!-- ===== HTMLタグ ===== -->
+<section>
+
+  <div class="section-label">
+    05 / HTML TAGS
+  </div>
+
+  <h2>HTMLを構成する「タグ」。</h2>
+
+  <p>
+    HTMLでは、
+    <span class="highlight">タグ</span>
+    と呼ばれる記号を使って、
+    文章や画像の役割を指定します。
+  </p>
+
+  <p>
+    多くのタグは、開始タグと終了タグをセットで使用します。
+    終了タグには「/」が入ります。
+  </p>
+
+  <div class="code-example">
+
+<pre><code>&lt;h1&gt;ページのタイトル&lt;/h1&gt;
+
+&lt;p&gt;これは文章です。&lt;/p&gt;</code></pre>
+
+  </div>
+
+  <p>
+    ただし、画像を表示する
+    <code>&lt;img&gt;</code>
+    や改行を表す
+    <code>&lt;br&gt;</code>
+    など、終了タグを必要としないものもあります。
+  </p>
+
+  <h3>よく使うHTMLタグ</h3>
+
+  <div class="tag-list">
+
+    <div class="tag-item">
+      <code>&lt;h1&gt;〜&lt;h6&gt;</code>
+      <p>
+        見出しを作るタグ。
+        h1が最も上位の見出しで、
+        h6まで段階があります。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;p&gt;</code>
+      <p>
+        文章の段落を作るタグ。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;img&gt;</code>
+      <p>
+        画像を表示するためのタグ。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;a&gt;</code>
+      <p>
+        別のページやファイルへの
+        リンクを作るタグ。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;ul&gt;</code>
+      <p>
+        数字のつかない箇条書きを作るタグ。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;ol&gt;</code>
+      <p>
+        1、2、3のように順番のある
+        リストを作るタグ。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;li&gt;</code>
+      <p>
+        箇条書きの各項目を作るタグ。
+        ulやolの中で使用します。
+      </p>
+    </div>
+
+    <div class="tag-item">
+      <code>&lt;br&gt;</code>
+      <p>
+        文章を途中で改行するときに使うタグ。
+      </p>
+    </div>
+
+  </div>
+
+  <h3>実際に書いてみると</h3>
+
+  <div class="code-example">
+
+<pre><code>&lt;h1&gt;私のホームページ&lt;/h1&gt;
+
+&lt;p&gt;初めて作ったWebサイトです。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;作品紹介&lt;/li&gt;
+  &lt;li&gt;制作記録&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+  </div>
+
+  <p>
+    このようにHTMLは、
+    タグを組み合わせることで
+    Webページの構造を作っていきます。
+  </p>
+
+  <div class="references">
+
+    <h3>参考文献・関連資料</h3>
+
+    <ul>
+      <li>
+        <a
+          href="https://zero-plus.io/media/html-tags-and-usage/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          【初心者向け】HTMLタグ一覧！
+          80タグの用途を解説
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="https://start-web-programming.com/blog/html-for-beginners/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          HTMLとは？
+          初心者向けにわかりやすく解説
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+</section>
 
 
+<!-- ===== 学びのまとめ ===== -->
+<section>
+
+  <div class="section-label">
+    06 / REFLECTION
+  </div>
+
+  <h2>今回の学び。</h2>
+
+  <p>
+    今回の講義では、
+    Webサイトを作るためのHTMLと、
+    制作したファイルを管理するための
+    Git・GitHubについて学びました。
+  </p>
+
+  <p>
+    HTMLによってWebページの構造を作り、
+    Gitで変更履歴を管理し、
+    GitHubで成果を共有する。
+  </p>
+
+  <p>
+    それぞれの役割を理解することで、
+    Webサイトの制作から公開・管理までの
+    基本的な流れが分かりました。
+  </p>
+
+  <p>
+    また、HTMLを学ぶことで、
+    普段何気なく見ているWebサイトにも
+    さまざまな構造や工夫があることに気づきました。
+  </p>
+
+</section>
 
 
-                    </div>
+<!-- ===== 最後 ===== -->
+<div class="final">
 
+  <div class="small-title">
+    LEARNING THE FOUNDATIONS OF THE WEB
+  </div>
 
+  <h2>Webを使う側から、作る側へ。</h2>
 
+  <p>
+    普段何気なく使っているWebサイト。<br>
+    その仕組みを知ることで、
+    新しい見方が生まれます。
+  </p>
+
+  <p>
+    今回学んだ基礎を、
+    今後のWeb制作に活かしていきたいと思います。
+  </p>
+
+</div>
+
+</main>
+
+<footer>
+  DESIGN EXERCISE | LECTURE 01
+</footer>
+
+</body>
+</html>
